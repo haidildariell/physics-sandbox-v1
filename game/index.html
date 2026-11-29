@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WRECKYARD — Build it. Break it. Fly it.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="logo">🔧 <span>WRECKYARD</span> <em>junkyard physics sandbox</em></div>
+    <div class="stats">
+      <span class="stat">PARTS <b id="stat-parts">0</b></span>
+      <span class="stat">JOINTS <b id="stat-joints">0</b></span>
+      <span class="stat">ENERGY <b id="stat-energy">0</b></span>
+      <span class="stat">SMASH <b id="stat-smash">0</b></span>
+      <span class="stat">STARS <b id="stat-stars">0/3</b></span>
+      <span class="stat">FPS <b id="stat-fps">60</b></span>
+    </div>
+    <div class="actions">
+      <button id="btn-play" class="big" title="Play / pause (Space)">▶ PLAY</button>
+      <button id="btn-clear" title="Clear the yard (C)">🧹 CLEAR</button>
+      <button id="btn-sound" title="Toggle sound (M)">🔊 SOUND</button>
+    </div>
+  </header>
+  <div id="middle">
+    <aside id="sidebar">
+      <h2>BUILD — click, then click the yard</h2>
+      <div class="grid" id="part-grid"></div>
+      <h2>TOOLS</h2>
+      <div class="grid" id="tool-grid"></div>
+      <h2>YARD</h2>
+      <label class="slider">Gravity <input id="sl-gravity" type="range" min="0" max="200" value="100"><span id="sl-gravity-val">1.0×</span></label>
+      <label class="slider">Wind <input id="sl-wind" type="range" min="-100" max="100" value="0"><span id="sl-wind-val">0</span></label>
+      <label class="slider">Bounciness <input id="sl-bounce" type="range" min="0" max="100" value="30"><span id="sl-bounce-val">0.3</span></label>
+      <h2>READY-MADE BUILDS</h2>
+      <div class="grid" id="preset-grid"></div>
+      <h2>CHALLENGE</h2>
+      <ul id="challenge">
+        <li data-goal="stars">⭐ Knock all 3 stars off the tower</li>
+        <li data-goal="fly">🚀 Launch the rover over the ramp</li>
+        <li data-goal="smash">💥 Score 500 SMASH in one hit</li>
+      </ul>
+      <p class="hint">Drag parts to throw them. Right-click a part to delete it. Keys 1–9 pick parts, Space pauses, R resets the demo yard.</p>
+    </aside>
+    <main id="stage">
+      <canvas id="game" width="1280" height="720"></canvas>
+      <div id="toast"></div>
+      <div id="banner">WRECKYARD — build a machine, then wreck it</div>
+    </main>
+  </div>
+  <footer id="statusbar">
+    <span id="status-tool">Tool: Grab &amp; throw</span>
+    <span id="status-tip">Tip: build a tower, pin a rocket to it, and press PLAY.</span>
+    <span id="status-mode">LIVE SANDBOX</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
